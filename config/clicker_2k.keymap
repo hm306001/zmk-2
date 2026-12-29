@@ -3,81 +3,30 @@
 #include <dt-bindings/zmk/bt.h>
 
 / {
-    behaviors {
-        tap_bt0: tap_bt0 {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "tap-only";
-            tapping-term-ms = <500>;
-            bindings = <&bt>, <&kp>;
-        };
-
-        bt0_hold: bt0_hold {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "hold-preferred";
-            tapping-term-ms = <500>;
-            bindings = <&kp>, <&kp>;
-        };
-
-        sel_bt0: sel_bt0 {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "tap-unless-interrupted";
-            tapping-term-ms = <500>;
-            bindings = <&bt>, <&kp>;
-        };
-
-        clr_long: clr_long {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <0>;
-            flavor = "hold-preferred";
-            tapping-term-ms = <1200>;
-            bindings = <&bt_clr_macro>, <&none>;
-        };
-    };
-
     macros {
-        bt_clr_macro: bt_clr_macro {
+        bt_nxt_macro: bt_nxt_macro {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_CLR>;
-        };
-        bt_sel0_macro: bt_sel0_macro {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 0>;
-        };
-        bt_sel1_macro: bt_sel1_macro {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 1>;
+            bindings = <&bt BT_NXT>;
         };
     };
 
-    behaviors_extra: behaviors {
-        k_left: k_left {
+    behaviors {
+        nxt_hold: nxt_hold {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <0>;
-            flavor = "tap-preferred";
-            tapping-term-ms = <500>;
-            bindings = <&bt_sel0_macro>, <&kp LEFT>;
-        };
-        k_right: k_right {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <0>;
-            flavor = "tap-preferred";
-            tapping-term-ms = <500>;
-            bindings = <&bt_sel1_macro>, <&kp RIGHT>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <1500>;
+            bindings = <&bt_nxt_macro>, <&none>;
         };
     };
 
     combos {
         compatible = "zmk,combos";
-        combo_bt_clear {
-            timeout-ms = <120>;
+        combo_bt_next_safe {
+            timeout-ms = <80>;
             key-positions = <0 1>;
-            bindings = <&clr_long>;
+            bindings = <&nxt_hold>;
         };
     };
 
@@ -85,7 +34,7 @@
         compatible = "zmk,keymap";
         default_layer {
             bindings = <
-                &k_left    &k_right
+                &kp LEFT    &kp RIGHT
             >;
         };
     };
