@@ -1,0 +1,6 @@
+if SHIELD_CLICKER_2K
+
+config ZMK_KEYBOARD_NAME
+    default "Ridi-Clicker-2K"
+
+endif
