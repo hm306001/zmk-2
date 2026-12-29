@@ -3,6 +3,16 @@
 #include <dt-bindings/zmk/bt.h>
 
 / {
+    behaviors {
+        lt_bt: layer_tap_bt {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <220>;
+            bindings = <&mo>, <&kp>;
+        };
+    };
+
     combos {
         compatible = "zmk,combos";
         combo_bt_clear {
@@ -16,12 +26,12 @@
         compatible = "zmk,keymap";
         default_layer {
             bindings = <
-                &kp LEFT    &kp RIGHT
+                &lt_bt 1 LEFT    &kp RIGHT
             >;
         };
         bt_layer {
             bindings = <
-                &bt BT_SEL 0    &bt BT_SEL 1
+                &bt BT_SEL 0     &bt BT_SEL 1
             >;
         };
     };
