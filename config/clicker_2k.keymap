@@ -5,9 +5,8 @@
 / {
     combos {
         compatible = "zmk,combos";
-        combo_bt_next_safe {
-            timeout-ms = <60>;
-            slow-release;
+        combo_bt_next {
+            timeout-ms = <250>;
             key-positions = <0 1>;
             bindings = <&bt BT_NXT>;
         };
